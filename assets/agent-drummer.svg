@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title id="title">Drummer agent portrait</title>
+  <rect width="320" height="320" rx="28" fill="#312d2b"/>
+  <circle cx="160" cy="112" r="52" fill="#d99a73"/>
+  <path d="M104 103c12-41 42-58 88-48 25 6 38 28 31 58-40-17-78-19-119-10z" fill="#201b1a"/>
+  <path d="M94 256c16-54 46-80 66-80s50 26 66 80" fill="#8ac48f"/>
+  <circle cx="140" cy="112" r="6" fill="#151819"/>
+  <circle cx="181" cy="112" r="6" fill="#151819"/>
+  <path d="M143 142c12 8 24 8 36 0" fill="none" stroke="#151819" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="110" cy="218" rx="54" ry="24" fill="#77c8d4"/>
+  <ellipse cx="210" cy="218" rx="54" ry="24" fill="#e7b75f"/>
+  <path d="M75 158l62 43m108-43-62 43" stroke="#f4f0e8" stroke-width="8" stroke-linecap="round"/>
+  <text x="160" y="292" fill="#f4f0e8" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">DRUMMER</text>
+</svg>

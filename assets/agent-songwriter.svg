@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title id="title">Songwriter agent portrait</title>
+  <rect width="320" height="320" rx="28" fill="#273238"/>
+  <circle cx="160" cy="118" r="54" fill="#ddb38d"/>
+  <path d="M105 114c4-39 26-64 62-64 35 0 55 22 60 58-40-6-72-3-122 6z" fill="#1b2024"/>
+  <path d="M92 260c15-59 47-86 68-86s53 27 68 86" fill="#77c8d4"/>
+  <path d="M132 190h56l-28 34z" fill="#f4f0e8" opacity=".75"/>
+  <circle cx="140" cy="118" r="6" fill="#151819"/>
+  <circle cx="181" cy="118" r="6" fill="#151819"/>
+  <path d="M144 146c10 7 23 7 34 0" fill="none" stroke="#151819" stroke-width="5" stroke-linecap="round"/>
+  <path d="M66 196h62m-48 20h78m-66 20h50" stroke="#e7b75f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M230 72v74m0-74c34 7 24 38 0 34" fill="none" stroke="#e87f68" stroke-width="10" stroke-linecap="round"/>
+  <text x="160" y="292" fill="#f4f0e8" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle">SONGWRITER</text>
+</svg>

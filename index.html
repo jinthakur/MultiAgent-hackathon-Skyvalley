@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Song Generator Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="player-panel" aria-label="Duet player">
+        <div class="cover-wrap">
+          <img class="cover-art" src="./album-cover.png" alt="AI song generator cover art" />
+          <div class="meter" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="track-copy">
+          <p class="eyebrow">Multi-agent music demo</p>
+          <h1>Write Your Song</h1>
+          <p class="summary">
+            Type a song idea, let five agents shape it, then generate a fresh track.
+          </p>
+        </div>
+
+        <audio id="audio" preload="metadata" src="./across-the-same-sky-duet.mp3"></audio>
+
+        <div class="transport">
+          <button class="icon-button" id="backBtn" type="button" aria-label="Back 10 seconds" title="Back 10 seconds">
+            <span aria-hidden="true">-10</span>
+          </button>
+          <button class="play-button" id="playBtn" type="button" aria-label="Play">
+            <span id="playIcon" aria-hidden="true">Play</span>
+          </button>
+          <button class="icon-button" id="forwardBtn" type="button" aria-label="Forward 10 seconds" title="Forward 10 seconds">
+            <span aria-hidden="true">+10</span>
+          </button>
+        </div>
+
+        <div class="timeline">
+          <span id="currentTime">0:00</span>
+          <input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek track" />
+          <span id="duration">0:00</span>
+        </div>
+
+        <div class="status-grid" aria-label="Generation details">
+          <div>
+            <span>Agents</span>
+            <strong>5</strong>
+          </div>
+          <div>
+            <span>Theme</span>
+            <strong>Distance</strong>
+          </div>
+          <div>
+            <span>Length</span>
+            <strong id="lengthLabel">Loading</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="lyrics-panel" aria-label="Lyrics">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Generation studio</p>
+            <h2>Five-Agent Song Build</h2>
+          </div>
+          <div class="header-actions">
+            <button class="run-button" id="runAgentsBtn" type="button">Run Agents</button>
+            <button class="run-button secondary" id="generateSongBtn" type="button">Generate Song</button>
+          </div>
+        </div>
+
+        <form class="theme-form" id="themeForm">
+          <label for="themeInput">Optional style or theme</label>
+          <div>
+            <input
+              id="themeInput"
+              type="text"
+              value=""
+              placeholder="Example: FIFA club anthem, cinematic pop, stadium chant"
+              aria-label="Song generation theme"
+            />
+            <button type="submit">Apply</button>
+          </div>
+        </form>
+
+        <div class="agent-board" aria-label="Music generation agents">
+          <article class="agent-card active" data-agent="lyricist">
+            <img class="agent-avatar" src="./assets/agent-lyricist.svg" alt="Lyricist agent picture" />
+            <div class="agent-top">
+              <span class="agent-dot"></span>
+              <strong>Lyricist</strong>
+            </div>
+            <p id="lyricistOut">Writes the emotional duet lines and call-and-response hook.</p>
+          </article>
+          <article class="agent-card" data-agent="songwriter">
+            <img class="agent-avatar" src="./assets/agent-songwriter.svg" alt="Songwriter agent picture" />
+            <div class="agent-top">
+              <span class="agent-dot"></span>
+              <strong>Songwriter</strong>
+            </div>
+            <p id="songwriterOut">Shapes verse, chorus, bridge, and final chorus structure.</p>
+          </article>
+          <article class="agent-card" data-agent="drummer">
+            <img class="agent-avatar" src="./assets/agent-drummer.svg" alt="Drummer agent picture" />
+            <div class="agent-top">
+              <span class="agent-dot"></span>
+              <strong>Drummer</strong>
+            </div>
+            <p id="drummerOut">Designs a restrained pulse that lifts into the final chorus.</p>
+          </article>
+          <article class="agent-card" data-agent="producer">
+            <img class="agent-avatar" src="./assets/agent-producer.svg" alt="Producer agent picture" />
+            <div class="agent-top">
+              <span class="agent-dot"></span>
+              <strong>Producer</strong>
+            </div>
+            <p id="producerOut">Chooses piano, strings, ambient pads, and duet vocal spacing.</p>
+          </article>
+          <article class="agent-card" data-agent="conductor">
+            <img class="agent-avatar" src="./assets/agent-conductor.svg" alt="Conductor agent picture" />
+            <div class="agent-top">
+              <span class="agent-dot"></span>
+              <strong>Conductor</strong>
+            </div>
+            <p id="conductorOut">Balances every agent into one cinematic pop generation prompt.</p>
+          </article>
+        </div>
+
+        <div class="prompt-card">
+          <div class="card-top">
+            <span>Final Generation Prompt</span>
+            <button type="button" id="copyPromptBtn">Copy</button>
+          </div>
+          <p id="finalPrompt">
+            The generator will use the lyrics displayed below. Add an optional style or theme above, then run the agents.
+          </p>
+          <p class="generation-status" id="generationStatus">Ready to generate through the local Python server.</p>
+        </div>
+
+        <div class="section-tabs" role="tablist" aria-label="Song sections">
+          <button class="section-tab active" type="button" data-jump="0">Verse A</button>
+          <button class="section-tab" type="button" data-jump="18">Verse B</button>
+          <button class="section-tab" type="button" data-jump="36">Chorus</button>
+          <button class="section-tab" type="button" data-jump="58">Bridge</button>
+        </div>
+
+        <div class="lyrics-list">
+          <article class="lyric-card voice-a" data-start="0">
+            <div class="card-top">
+              <span>Voice A</span>
+              <button type="button" data-jump="0">Cue</button>
+            </div>
+            <p>
+              I wake where the sunrise touches my window<br />
+              You sleep where the moon lays silver on stone<br />
+              Different skies, but I still feel your echo<br />
+              Turning this quiet into something like home
+            </p>
+          </article>
+
+          <article class="lyric-card voice-b" data-start="18">
+            <div class="card-top">
+              <span>Voice B</span>
+              <button type="button" data-jump="18">Cue</button>
+            </div>
+            <p>
+              I count the headlights crossing through the rain<br />
+              Like little stars that learned to move<br />
+              Your city sleeps beyond another train<br />
+              But I still wake and reach for you
+            </p>
+          </article>
+
+          <article class="lyric-card both" data-start="36">
+            <div class="card-top">
+              <span>Both</span>
+              <button type="button" data-jump="36">Cue</button>
+            </div>
+            <p>
+              Hold on, love, we're not too late<br />
+              We're only bending with the road<br />
+              Two hearts learning how to wait<br />
+              Still beating closer than we know
+            </p>
+          </article>
+
+          <article class="lyric-card bridge" data-start="58">
+            <div class="card-top">
+              <span>Call and Response</span>
+              <button type="button" data-jump="58">Cue</button>
+            </div>
+            <p>
+              I'll cross the distance<br />
+              I'll leave a light on<br />
+              I'll keep believing<br />
+              Till the night is gone
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

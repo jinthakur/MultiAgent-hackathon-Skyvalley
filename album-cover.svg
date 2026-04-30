@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Across The Same Sky cover art</title>
+  <desc id="desc">Two distant city skylines under one shared night sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#172329"/>
+      <stop offset="0.52" stop-color="#2f3330"/>
+      <stop offset="1" stop-color="#6f3f38"/>
+    </linearGradient>
+    <linearGradient id="horizon" x1="0" x2="1">
+      <stop offset="0" stop-color="#77c8d4"/>
+      <stop offset="0.45" stop-color="#e7b75f"/>
+      <stop offset="1" stop-color="#e87f68"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#sky)"/>
+  <circle cx="885" cy="225" r="92" fill="#f4f0e8"/>
+  <circle cx="850" cy="200" r="92" fill="#223036"/>
+  <g opacity="0.8">
+    <circle cx="174" cy="160" r="4" fill="#f4f0e8"/>
+    <circle cx="308" cy="260" r="3" fill="#f4f0e8"/>
+    <circle cx="496" cy="132" r="4" fill="#f4f0e8"/>
+    <circle cx="688" cy="304" r="3" fill="#f4f0e8"/>
+    <circle cx="1024" cy="362" r="4" fill="#f4f0e8"/>
+  </g>
+  <path d="M80 595 C260 500 355 720 520 610 C655 520 790 520 1120 648" fill="none" stroke="url(#horizon)" stroke-width="18" stroke-linecap="round" opacity="0.78" filter="url(#soft)"/>
+  <path d="M80 595 C260 500 355 720 520 610 C655 520 790 520 1120 648" fill="none" stroke="url(#horizon)" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#101316">
+    <rect x="0" y="744" width="1200" height="456"/>
+    <rect x="66" y="620" width="62" height="124"/>
+    <rect x="152" y="674" width="78" height="70"/>
+    <rect x="268" y="590" width="54" height="154"/>
+    <rect x="360" y="650" width="92" height="94"/>
+    <rect x="764" y="610" width="82" height="134"/>
+    <rect x="884" y="660" width="56" height="84"/>
+    <rect x="976" y="578" width="70" height="166"/>
+    <rect x="1082" y="640" width="76" height="104"/>
+  </g>
+  <g fill="#e7b75f" opacity="0.86">
+    <rect x="82" y="650" width="14" height="18"/>
+    <rect x="174" y="700" width="14" height="18"/>
+    <rect x="286" y="632" width="14" height="18"/>
+    <rect x="396" y="682" width="14" height="18"/>
+    <rect x="794" y="650" width="14" height="18"/>
+    <rect x="904" y="690" width="14" height="18"/>
+    <rect x="1004" y="620" width="14" height="18"/>
+    <rect x="1112" y="672" width="14" height="18"/>
+  </g>
+  <text x="70" y="1020" fill="#f4f0e8" font-family="Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="0">Across The Same Sky</text>
+  <text x="74" y="1086" fill="#aeb7b8" font-family="Arial, sans-serif" font-size="32" letter-spacing="0">cinematic duet demo</text>
+</svg>

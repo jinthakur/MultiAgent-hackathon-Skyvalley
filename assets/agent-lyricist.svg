@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title id="title">Lyricist agent portrait</title>
+  <rect width="320" height="320" rx="28" fill="#2b3336"/>
+  <circle cx="160" cy="116" r="54" fill="#f0c49d"/>
+  <path d="M108 112c6-44 31-66 78-56 28 6 45 29 41 61-30-21-65-22-119-5z" fill="#252021"/>
+  <path d="M96 260c13-56 44-84 64-84s51 28 64 84" fill="#e87f68"/>
+  <path d="M112 260h96l-16-76c-18 14-45 14-64 0z" fill="#f4f0e8" opacity=".16"/>
+  <circle cx="140" cy="116" r="6" fill="#151819"/>
+  <circle cx="181" cy="116" r="6" fill="#151819"/>
+  <path d="M142 146c12 10 25 10 37 0" fill="none" stroke="#151819" stroke-width="5" stroke-linecap="round"/>
+  <path d="M72 94c20-24 39-39 58-44" fill="none" stroke="#e7b75f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M232 90l24-18m-12 35 32-2" stroke="#77c8d4" stroke-width="8" stroke-linecap="round"/>
+  <text x="160" y="292" fill="#f4f0e8" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">LYRICIST</text>
+</svg>
